@@ -1,0 +1,4 @@
+.DS_Store
+.grill/
+node_modules/
+*.log

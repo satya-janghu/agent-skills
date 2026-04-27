@@ -44,13 +44,39 @@ If you prefer not to use the `skills` CLI, every skill in this repo is a self-co
 agent-skills/
 ├── README.md                this file
 ├── LICENSE                  MIT
+├── CONTRIBUTING.md          how to add or modify a skill
+├── CHANGELOG.md             append-only history of skill changes
+├── CLAUDE.md                conventions for Claude Code sessions in this repo
+├── Makefile                 thin wrappers: make new / validate / sync / list
+├── .github/workflows/       CI: validate skills on every push and PR
+├── scripts/
+│   ├── new-skill.sh         scaffold a new skill from templates
+│   ├── validate.sh          check every skill is well-formed
+│   └── sync-live.sh         copy a skill into ~/.agents/skills/ for live testing
+├── templates/
+│   ├── SKILL.template.md    starter SKILL.md
+│   ├── README.template.md   starter per-skill README
+│   └── guide.template.md    starter long-form guide
+├── guides/                  long-form, tutorial-style per-skill walkthroughs
+│   ├── README.md            index
+│   └── <skill>.md           one per skill
 └── skills/
     └── <skill-name>/
-        ├── SKILL.md         the skill itself (YAML frontmatter + instructions)
-        └── README.md        per-skill docs and install instructions
+        ├── SKILL.md         the skill (YAML frontmatter + agent instructions)
+        └── README.md        install + brief usage
 ```
 
-This layout matches the convention used by [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) — meaning the `skills` CLI's `--list`, `--skill <name>`, and `--all` flags all work out of the box without any additional configuration.
+This skills/ layout matches the convention used by [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) — meaning the `skills` CLI's `--list`, `--skill <name>`, and `--all` flags all work out of the box without any additional configuration.
+
+## Adding a new skill
+
+```bash
+make new SKILL=my-skill DESC="Use when... <one-paragraph description>"
+make validate
+make sync SKILL=my-skill   # copies to ~/.agents/skills/ for live testing
+```
+
+Then edit the scaffolded files, add a row to the table above, log the change in `CHANGELOG.md`, and commit. See [CONTRIBUTING.md](CONTRIBUTING.md) for details and [CLAUDE.md](CLAUDE.md) for the conventions an AI agent should follow when working in this repo.
 
 ## Updating
 
